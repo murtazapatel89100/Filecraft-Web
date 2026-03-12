@@ -1,65 +1,83 @@
-import Image from "next/image";
+"use client";
+import { useState, useEffect } from "react";
+import { Navbar } from "./components/Navbar";
+import { Hero } from "./components/Hero";
+import { Features } from "./components/Features";
+import { HowItWorks } from "./components/HowItWorks";
+import { CliDemo } from "./components/CliDemo";
+import { Install } from "./components/Install";
+import { OpenSource } from "./components/OpenSource";
+import { Footer } from "./components/Footer";
+import { SignInPopup } from "./components/SignInPopup";
+import { Bell } from "lucide-react";
 
-export default function Home() {
+export default function App() {
+  const [showPopup, setShowPopup] = useState(false);
+
+  // Auto-show popup after 8 seconds (first visit feel)
+  useEffect(() => {
+    const dismissed = sessionStorage.getItem("fc_popup_dismissed");
+    if (dismissed) return;
+    const t = setTimeout(() => setShowPopup(true), 8000);
+    return () => clearTimeout(t);
+  }, []);
+
+  const handleClose = () => {
+    setShowPopup(false);
+    sessionStorage.setItem("fc_popup_dismissed", "1");
+  };
+
   return (
-    <div className="flex min-h-screen items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex min-h-screen w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
-          </a>
-        </div>
+    <div
+      style={{
+        background: "#060d1a",
+        minHeight: "100vh",
+        fontFamily: "'Inter', sans-serif",
+      }}
+    >
+      <Navbar />
+      <main>
+        <Hero />
+        <Features />
+        <HowItWorks />
+        <CliDemo />
+        <Install />
+        <OpenSource />
       </main>
+      <Footer />
+
+      {/* Floating notification bell */}
+      <button
+        type="button"
+        onClick={() => setShowPopup(true)}
+        className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-110 group"
+        style={{
+          background: "linear-gradient(135deg, #0ea5e9, #06b6d4)",
+          boxShadow: "0 0 24px rgba(6,182,212,0.45)",
+        }}
+        title="Get release notifications"
+      >
+        <Bell size={18} style={{ color: "#fff" }} />
+        {/* Pulse ring */}
+        <span
+          className="absolute inset-0 rounded-full animate-ping opacity-30"
+          style={{ background: "rgba(6,182,212,0.5)" }}
+        />
+        {/* Tooltip */}
+        <span
+          className="absolute right-14 bottom-1 whitespace-nowrap text-xs px-2.5 py-1.5 rounded-lg border opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
+          style={{
+            fontFamily: "'Inter', sans-serif",
+            background: "rgba(6,10,20,0.95)",
+            borderColor: "rgba(34,211,238,0.2)",
+            color: "#94a3b8",
+          }}
+        >
+          Get release notifications
+        </span>
+      </button>
+
+      {showPopup && <SignInPopup onClose={handleClose} />}
     </div>
   );
 }
