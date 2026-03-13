@@ -32,7 +32,7 @@ export function Hero() {
       {/* Badge */}
       <div className="relative z-10 mb-6 inline-flex items-center gap-2 px-4 py-1.5 rounded-full border border-cyan-500/30 bg-cyan-500/5 text-cyan-400 text-sm font-mono">
         <Zap size={13} className="text-cyan-400" />
-        <span>v1.0 — Now available on PyPI</span>
+        <span>v1.1 — Now available on PyPI</span>
       </div>
 
       {/* Headline */}
