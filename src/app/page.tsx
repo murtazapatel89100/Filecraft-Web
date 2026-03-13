@@ -1,18 +1,17 @@
 "use client";
-import { useState, useEffect } from "react";
-import { Navbar } from "./components/Navbar";
-import { Hero } from "./components/Hero";
-import { Features } from "./components/Features";
-import { HowItWorks } from "./components/HowItWorks";
-import { CliDemo } from "./components/CliDemo";
-import { Install } from "./components/Install";
-import { OpenSource } from "./components/OpenSource";
-import { Footer } from "./components/Footer";
-import { SignInPopup } from "./components/SignInPopup";
 import { Bell } from "lucide-react";
+import { useEffect, useState } from "react";
+import { CliDemo } from "./components/CliDemo";
+import { Features } from "./components/Features";
+import { Footer } from "./components/Footer";
+import { Hero } from "./components/Hero";
+import { HowItWorks } from "./components/HowItWorks";
+import { Install } from "./components/Install";
+import { Navbar } from "./components/Navbar";
+import { OpenSource } from "./components/OpenSource";
 
 export default function App() {
-  const [showPopup, setShowPopup] = useState(false);
+  const [_showPopup, setShowPopup] = useState(false);
 
   // Auto-show popup after 8 seconds (first visit feel)
   useEffect(() => {
@@ -22,7 +21,7 @@ export default function App() {
     return () => clearTimeout(t);
   }, []);
 
-  const handleClose = () => {
+  const _handleClose = () => {
     setShowPopup(false);
     sessionStorage.setItem("fc_popup_dismissed", "1");
   };
@@ -47,7 +46,8 @@ export default function App() {
       <Footer />
 
       {/* Floating notification bell */}
-      <button
+
+      {/* <button
         type="button"
         onClick={() => setShowPopup(true)}
         className="fixed bottom-6 right-6 z-50 w-12 h-12 rounded-full flex items-center justify-center shadow-lg transition-all duration-200 hover:scale-110 group"
@@ -58,12 +58,12 @@ export default function App() {
         title="Get release notifications"
       >
         <Bell size={18} style={{ color: "#fff" }} />
-        {/* Pulse ring */}
+
         <span
           className="absolute inset-0 rounded-full animate-ping opacity-30"
           style={{ background: "rgba(6,182,212,0.5)" }}
         />
-        {/* Tooltip */}
+
         <span
           className="absolute right-14 bottom-1 whitespace-nowrap text-xs px-2.5 py-1.5 rounded-lg border opacity-0 group-hover:opacity-100 transition-opacity duration-200 pointer-events-none"
           style={{
@@ -75,9 +75,9 @@ export default function App() {
         >
           Get release notifications
         </span>
-      </button>
+      </button> */}
 
-      {showPopup && <SignInPopup onClose={handleClose} />}
-    </div>
+      {/* {showPopup && <SignInPopup onClose={handleClose} />} */}
+    </div >
   );
 }

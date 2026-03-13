@@ -1,6 +1,6 @@
 "use client";
+import { Check, Copy, Terminal } from "lucide-react";
 import { useState } from "react";
-import { Copy, Check, Terminal } from "lucide-react";
 
 const methods = [
   {
@@ -16,6 +16,20 @@ const methods = [
     cmd: "pip install filecraft-cli",
     note: "Standard Python package manager",
     color: "#38bdf8",
+  },
+  {
+    label: "AUR",
+    recommended: true,
+    cmd: "yay -S filecraft-cli",
+    note: "Arch User Repository — for Arch-based distributions",
+    color: "#818cf8",
+  },
+  {
+    label: "AUR-bin",
+    recommended: true,
+    cmd: "yay -S filecraft-cli-bin",
+    note: "Arch User Repository — for Arch-based distributions",
+    color: "#818cf8",
   },
 ];
 
@@ -180,9 +194,9 @@ export function Install() {
               },
               { comment: "# If you like what you see, apply it", cmd: null },
               { comment: null, cmd: "filecraft separate --mode ext" },
-            ].map((line, i) => (
+            ].map((line) => (
               <div
-                key={i}
+                key={line.cmd ?? line.comment ?? "quick-start-line"}
                 className="text-xs"
                 style={{
                   fontFamily: "'JetBrains Mono', monospace",

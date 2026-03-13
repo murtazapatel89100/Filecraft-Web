@@ -1,24 +1,30 @@
 import {
-  Github,
-  GitFork,
-  Star,
-  Users,
-  Package,
+  Archive,
   Download,
-  Tag,
   ExternalLink,
+  GitFork,
+  Github,
+  Package,
+  Star,
+  Tag,
+  Users,
 } from "lucide-react";
 
 const githubStats = [
-  { icon: Star, label: "Stars", value: "420+" },
-  { icon: GitFork, label: "Forks", value: "38" },
-  { icon: Users, label: "Contributors", value: "12" },
+  { icon: Star, label: "Stars", value: "1+" },
+  { icon: GitFork, label: "Forks", value: "-" },
+  { icon: Users, label: "Contributors", value: "1" },
 ];
 
 const pypiStats = [
-  { icon: Download, label: "Downloads", value: "18k+" },
-  { icon: Tag, label: "Latest", value: "v1.0.4" },
-  { icon: Package, label: "Py versions", value: "3.8 – 3.12" },
+  { icon: Download, label: "Downloads", value: "500+" },
+  { icon: Tag, label: "Latest", value: "v1.1.0" },
+  { icon: Package, label: "Py versions", value: "3.10 >" },
+];
+
+const aurStats = [
+  { icon: Package, label: "Python pkg", value: "filecraft" },
+  { icon: Archive, label: "Binary pkg", value: "filecraft-bin" },
 ];
 
 export function OpenSource() {
@@ -48,13 +54,13 @@ export function OpenSource() {
           ctas={[
             {
               label: "Star on GitHub",
-              href: "https://github.com",
+              href: "https://github.com/murtazapatel89100/Filecraft",
               icon: <Github size={14} />,
               primary: true,
             },
             {
               label: "Contribute",
-              href: "https://github.com",
+              href: "https://github.com/murtazapatel89100/Filecraft/blob/main/CONTRIBUTING.md",
               icon: <GitFork size={14} />,
               primary: false,
             },
@@ -79,7 +85,7 @@ export function OpenSource() {
           ctas={[
             {
               label: "View on PyPI",
-              href: "https://pypi.org",
+              href: "https://pypi.org/project/filecraft-cli/",
               icon: <ExternalLink size={14} />,
               primary: true,
               color: "#f59e0b",
@@ -87,7 +93,7 @@ export function OpenSource() {
             },
             {
               label: "Changelog",
-              href: "#",
+              href: "https://pypi.org/project/filecraft-cli/#changelog",
               icon: <Tag size={14} />,
               primary: false,
             },
@@ -97,6 +103,29 @@ export function OpenSource() {
           cornerGradId="grad-pypi"
           cornerStroke="#f59e0b"
         />
+
+        {/* ── AUR card ── */}
+        <SourceCard
+          accentColor="#ff9500"
+          gradientFrom="rgba(255,149,0,0.05)"
+          gradientTo="rgba(255,149,0,0.02)"
+          badgeText="AUR Package"
+          icon={<Archive size={20} style={{ color: "#ff9500" }} />}
+          iconBg="rgba(255,149,0,0.1)"
+          iconBorder="rgba(255,149,0,0.2)"
+          headingLine1="Available on AUR,"
+          headingLine2="arch-ready."
+          body="Install filecraft-cli with pacman in seconds. Published on the Arch User Repository, fully versioned with changelogs and semantic releases. Always stable, always auditable."
+          ctas={[
+            { label: "View on AUR", href: "https://aur.archlinux.org/packages/filecraft-cli", icon: <ExternalLink size={14} />, primary: true, color: "#ff9500", shadow: "rgba(255,149,0,0.25)" },
+            { label: "Changelog", href: "https://aur.archlinux.org/packages/filecraft-cli/#changelog", icon: <Tag size={14} />, primary: false },
+          ]}
+          stats={aurStats}
+          statAccent="#ff9500"
+          cornerGradId="grad-aur"
+          cornerStroke="#ff9500"
+        />
+
       </div>
     </section>
   );
@@ -155,6 +184,7 @@ function SourceCard({
       {/* Decorative corner */}
       <div className="absolute top-0 right-0 w-40 h-40 pointer-events-none opacity-20">
         <svg viewBox="0 0 160 160" fill="none" className="w-full h-full">
+          <title>Decorative corner accent</title>
           <path
             d="M160 0 L160 160 L0 160"
             stroke={`url(#${cornerGradId})`}
@@ -249,17 +279,17 @@ function SourceCard({
                 style={
                   cta.primary
                     ? {
-                        fontFamily: "'Inter', sans-serif",
-                        background: `linear-gradient(135deg, ${cta.color ?? "#0ea5e9"}, ${cta.color ? cta.color + "cc" : "#06b6d4"})`,
-                        color: "#fff",
-                        boxShadow: `0 0 20px ${cta.shadow ?? "rgba(6,182,212,0.25)"}`,
-                      }
+                      fontFamily: "'Inter', sans-serif",
+                      background: `linear-gradient(135deg, ${cta.color ?? "#0ea5e9"}, ${cta.color ? `${cta.color}cc` : "#06b6d4"})`,
+                      color: "#fff",
+                      boxShadow: `0 0 20px ${cta.shadow ?? "rgba(6,182,212,0.25)"}`,
+                    }
                     : {
-                        fontFamily: "'Inter', sans-serif",
-                        borderColor: "rgba(148,163,184,0.2)",
-                        color: "#94a3b8",
-                        border: "1px solid rgba(148,163,184,0.2)",
-                      }
+                      fontFamily: "'Inter', sans-serif",
+                      borderColor: "rgba(148,163,184,0.2)",
+                      color: "#94a3b8",
+                      border: "1px solid rgba(148,163,184,0.2)",
+                    }
                 }
               >
                 {cta.icon}

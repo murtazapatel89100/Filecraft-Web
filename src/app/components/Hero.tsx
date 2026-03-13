@@ -1,10 +1,12 @@
 "use client";
+import { ArrowRight, Check, Copy, Github, Terminal, Zap } from "lucide-react";
 import { useState } from "react";
-import { Github, Terminal, Copy, Check, ArrowRight, Zap } from "lucide-react";
 
 const installCommands = [
   { label: "pipx", cmd: "pipx install filecraft-cli" },
   { label: "pip", cmd: "pip install filecraft-cli" },
+  { label: "AUR", cmd: "yay -S filecraft-cli" },
+  { label: "AUR-bin", cmd: "yay -S filecraft-cli-bin" },
 ];
 
 export function Hero() {
@@ -92,7 +94,7 @@ export function Hero() {
           />
         </a>
         <a
-          href="https://github.com"
+          href="https://github.com/murtazapatel89100/Filecraft"
           target="_blank"
           rel="noreferrer"
           className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg text-sm font-medium border transition-all duration-200 hover:bg-white/5"
@@ -225,9 +227,9 @@ function FilesGraphic() {
 
   return (
     <div className="absolute inset-0 pointer-events-none overflow-hidden">
-      {files.map((f, i) => (
+      {files.map((f) => (
         <div
-          key={i}
+          key={f.label}
           className="absolute flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg border"
           style={{
             left: f.x,

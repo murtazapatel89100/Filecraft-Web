@@ -1,12 +1,12 @@
 "use client";
 import {
-  Terminal,
+  ChevronDown,
   ChevronRight,
+  Terminal,
   ToggleLeft,
   ToggleRight,
-  ChevronDown,
 } from "lucide-react";
-import { useState, useRef, useEffect } from "react";
+import { useEffect, useRef, useState } from "react";
 
 type DemoKey = "separate" | "rename" | "merge";
 
@@ -38,7 +38,7 @@ const flagDefs: Record<DemoKey, FlagDef[]> = {
         { value: "ext", label: "By extension" },
         { value: "type", label: "By file type" },
         { value: "date", label: "By date" },
-        { value: "file", label: "By filename" },
+        { value: "extension_and_date", label: "By extension and date" },
       ],
       default: "ext",
     },
@@ -51,13 +51,6 @@ const flagDefs: Record<DemoKey, FlagDef[]> = {
     },
     {
       kind: "toggle",
-      flag: "--verbose",
-      label: "Verbose",
-      description: "Show full file paths",
-      default: false,
-    },
-    {
-      kind: "toggle",
       flag: "--recursive",
       label: "Recursive",
       description: "Include subdirectories",
@@ -66,32 +59,6 @@ const flagDefs: Record<DemoKey, FlagDef[]> = {
   ],
   rename: [
     {
-      kind: "select",
-      flag: "--pattern",
-      label: "Pattern",
-      description: "Rename pattern template",
-      options: [
-        { value: "{date}_{name}", label: "{date}_{name}" },
-        { value: "{name}_{index}", label: "{name}_{index}" },
-        { value: "{type}_{name}", label: "{type}_{name}" },
-        { value: "{name}_bak", label: "{name}_bak" },
-      ],
-      default: "{date}_{name}",
-    },
-    {
-      kind: "select",
-      flag: "--ext",
-      label: "Filter ext",
-      description: "Only rename these types",
-      options: [
-        { value: "all", label: "All files" },
-        { value: ".jpg .png", label: "Images" },
-        { value: ".pdf .docx", label: "Documents" },
-        { value: ".py .js .ts", label: "Scripts" },
-      ],
-      default: "all",
-    },
-    {
       kind: "toggle",
       flag: "--dry-run",
       label: "Dry run",
@@ -100,31 +67,25 @@ const flagDefs: Record<DemoKey, FlagDef[]> = {
     },
     {
       kind: "toggle",
-      flag: "--verbose",
-      label: "Verbose",
-      description: "Show every rename",
+      flag: "--rename-with",
+      label: "Rename with pattern sequesntial index",
+      description: "Use a pattern with a sequential index for renaming",
       default: false,
     },
   ],
   merge: [
     {
       kind: "select",
-      flag: "--on-conflict",
-      label: "On conflict",
-      description: "What to do when filenames clash",
+      flag: "--mode",
+      label: "Mode",
+      description: "How to group files",
       options: [
-        { value: "suffix", label: "Auto-suffix" },
-        { value: "skip", label: "Skip duplicate" },
-        { value: "overwrite", label: "Overwrite" },
+        { value: "ext", label: "By extension" },
+        { value: "type", label: "By file type" },
+        { value: "date", label: "By date" },
+        { value: "extension_and_date", label: "By extension and date" },
       ],
-      default: "suffix",
-    },
-    {
-      kind: "toggle",
-      flag: "--by-ext",
-      label: "Group by ext",
-      description: "Place into ext sub-folders",
-      default: false,
+      default: "ext",
     },
     {
       kind: "toggle",
@@ -135,9 +96,9 @@ const flagDefs: Record<DemoKey, FlagDef[]> = {
     },
     {
       kind: "toggle",
-      flag: "--verbose",
-      label: "Verbose",
-      description: "List every copied file",
+      flag: "--recursive",
+      label: "Recursive",
+      description: "Include subdirectories",
       default: false,
     },
   ],
@@ -155,7 +116,6 @@ function generateSeparateOutput(
 ): Line[] {
   const mode = flags["--mode"] as string;
   const dryRun = flags["--dry-run"] as boolean;
-  const verbose = flags["--verbose"] as boolean;
   const recursive = flags["--recursive"] as boolean;
 
   const modeLabel =
@@ -178,11 +138,6 @@ function generateSeparateOutput(
   ];
 
   if (mode === "ext") {
-    if (verbose)
-      lines.push({
-        type: "info",
-        text: "→  ./downloads/report_2024.pdf → ./downloads/pdf/",
-      });
     lines.push({
       type: "success",
       text: "✔  .pdf  →  ./downloads/pdf/        (6 files)",
@@ -200,11 +155,6 @@ function generateSeparateOutput(
       text: "✔  .py   →  ./downloads/py/         (3 files)",
     });
   } else if (mode === "type") {
-    if (verbose)
-      lines.push({
-        type: "info",
-        text: "→  ./downloads/report_2024.pdf → ./downloads/documents/",
-      });
     lines.push({
       type: "success",
       text: "✔  Documents  →  ./downloads/documents/  (8 files)",
@@ -222,11 +172,6 @@ function generateSeparateOutput(
       text: "✔  Scripts    →  ./downloads/scripts/    (3 files)",
     });
   } else if (mode === "date") {
-    if (verbose)
-      lines.push({
-        type: "info",
-        text: "→  ./downloads/report_2024.pdf → ./downloads/2024-03-15/",
-      });
     lines.push({
       type: "success",
       text: "✔  2024-03-15  →  ./downloads/2024-03-15/  (11 files)",
@@ -239,23 +184,23 @@ function generateSeparateOutput(
       type: "success",
       text: "✔  2024-03-17  →  ./downloads/2024-03-17/  (5 files)",
     });
+  } else if (mode === "extension_and_date") {
+    lines.push({
+      type: "success",
+      text: "✔  .pdf/2024-03-15  →  ./downloads/pdf/2024-03-15/  (4 files)",
+    });
+    lines.push({
+      type: "success",
+      text: "✔  .jpg/2024-03-16  →  ./downloads/jpg/2024-03-16/  (7 files)",
+    });
+    lines.push({
+      type: "success",
+      text: "✔  .csv/2024-03-17  →  ./downloads/csv/2024-03-17/  (3 files)",
+    });
   } else {
-    if (verbose)
-      lines.push({
-        type: "info",
-        text: "→  ./downloads/report_2024.pdf → ./downloads/report/",
-      });
     lines.push({
-      type: "success",
-      text: "✔  report_*  →  ./downloads/report/  (4 files)",
-    });
-    lines.push({
-      type: "success",
-      text: "✔  photo_*   →  ./downloads/photo/   (9 files)",
-    });
-    lines.push({
-      type: "success",
-      text: "✔  data_*    →  ./downloads/data/    (7 files)",
+      type: "error",
+      text: `✖  Unsupported mode: ${mode}`,
     });
   }
 
@@ -277,37 +222,18 @@ function generateSeparateOutput(
 }
 
 function generateRenameOutput(flags: Record<string, string | boolean>): Line[] {
-  const pattern = flags["--pattern"] as string;
-  const ext = flags["--ext"] as string;
   const dryRun = flags["--dry-run"] as boolean;
-  const verbose = flags["--verbose"] as boolean;
+  const renameWith = flags["--rename-with"] as boolean;
 
-  const extLabel = ext === "all" ? "all files" : ext;
   const lines: Line[] = [
-    { type: "comment", text: `# Pattern: ${pattern}  •  Filter: ${extLabel}` },
+    {
+      type: "comment",
+      text: `# Renaming strategy: ${renameWith ? "pattern + sequential index" : "safe default"}`,
+    },
     { type: "info", text: "→  Scanning ./photos/  —  18 files found" },
   ];
 
-  if (pattern === "{date}_{name}") {
-    lines.push({
-      type: "success",
-      text: "✔  photo_001.jpg     →  2024-03-15_photo_001.jpg",
-    });
-    lines.push({
-      type: "success",
-      text: "✔  photo_002.jpg     →  2024-03-15_photo_002.jpg",
-    });
-    if (verbose) {
-      lines.push({
-        type: "success",
-        text: "✔  screenshot.png   →  2024-03-16_screenshot.png",
-      });
-      lines.push({
-        type: "success",
-        text: "✔  diagram.pdf      →  2024-03-16_diagram.pdf",
-      });
-    }
-  } else if (pattern === "{name}_{index}") {
+  if (renameWith) {
     lines.push({
       type: "success",
       text: "✔  photo.jpg         →  photo_001.jpg",
@@ -316,27 +242,10 @@ function generateRenameOutput(flags: Record<string, string | boolean>): Line[] {
       type: "success",
       text: "✔  photo.jpg (dup)   →  photo_002.jpg",
     });
-    if (verbose) {
-      lines.push({
-        type: "success",
-        text: "✔  notes.txt        →  notes_001.txt",
-      });
-    }
-  } else if (pattern === "{type}_{name}") {
     lines.push({
       type: "success",
-      text: "✔  photo_001.jpg     →  image_photo_001.jpg",
+      text: "✔  notes.txt         →  notes_001.txt",
     });
-    lines.push({
-      type: "success",
-      text: "✔  report.pdf        →  document_report.pdf",
-    });
-    if (verbose) {
-      lines.push({
-        type: "success",
-        text: "✔  script.py        →  script_script.py",
-      });
-    }
   } else {
     lines.push({
       type: "success",
@@ -346,15 +255,13 @@ function generateRenameOutput(flags: Record<string, string | boolean>): Line[] {
       type: "success",
       text: "✔  notes.txt         →  notes_bak.txt",
     });
-    if (verbose) {
-      lines.push({
-        type: "success",
-        text: "✔  report.pdf       →  report_bak.pdf",
-      });
-    }
+    lines.push({
+      type: "success",
+      text: "✔  report.pdf        →  report_bak.pdf",
+    });
   }
 
-  if (!verbose) lines.push({ type: "info", text: "   ... 16 more files" });
+  lines.push({ type: "info", text: "   ... 15 more files" });
 
   if (dryRun) {
     lines.push({ type: "warn", text: "⚠  DRY RUN — no files were renamed" });
@@ -370,54 +277,32 @@ function generateRenameOutput(flags: Record<string, string | boolean>): Line[] {
 }
 
 function generateMergeOutput(flags: Record<string, string | boolean>): Line[] {
-  const conflict = flags["--on-conflict"] as string;
-  const byExt = flags["--by-ext"] as boolean;
+  const mode = flags["--mode"] as string;
   const dryRun = flags["--dry-run"] as boolean;
-  const verbose = flags["--verbose"] as boolean;
+  const recursive = flags["--recursive"] as boolean;
 
   const lines: Line[] = [
     {
       type: "comment",
-      text: `# Merging ./downloads + ./desktop → ./archive/${byExt ? " (grouped by ext)" : ""}`,
+      text: `# Merging ./downloads + ./desktop → ./archive (${mode}${recursive ? ", recursive" : ""})`,
     },
-    { type: "info", text: "→  Source 1: ./downloads/  —  42 files" },
-    { type: "info", text: "→  Source 2: ./desktop/    —  17 files" },
+    {
+      type: "info",
+      text: `→  Source 1: ./downloads/${recursive ? " + subdirectories" : ""}  —  42 files`,
+    },
+    {
+      type: "info",
+      text: `→  Source 2: ./desktop/${recursive ? " + subdirectories" : ""}    —  17 files`,
+    },
     { type: "warn", text: "⚠  3 filename conflicts detected" },
   ];
 
-  if (conflict === "suffix") {
-    lines.push({
-      type: "success",
-      text: "✔  Conflict strategy: auto-suffix  (_1, _2…)",
-    });
-    if (verbose)
-      lines.push({
-        type: "info",
-        text: "   report.pdf → report_1.pdf (conflict)",
-      });
-  } else if (conflict === "skip") {
-    lines.push({
-      type: "success",
-      text: "✔  Conflict strategy: skip duplicates",
-    });
-    if (verbose)
-      lines.push({
-        type: "warn",
-        text: "   Skipping report.pdf — already exists in dest",
-      });
-  } else {
-    lines.push({
-      type: "warn",
-      text: "⚠  Conflict strategy: overwrite — 3 files replaced",
-    });
-    if (verbose)
-      lines.push({
-        type: "info",
-        text: "   report.pdf overwritten in ./archive/",
-      });
-  }
+  lines.push({
+    type: "success",
+    text: "✔  Conflict strategy: auto-suffix  (_1, _2…)",
+  });
 
-  if (byExt) {
+  if (mode === "ext") {
     lines.push({
       type: "success",
       text: "✔  Sorted into ./archive/pdf/   (14 files)",
@@ -428,10 +313,49 @@ function generateMergeOutput(flags: Record<string, string | boolean>): Line[] {
     });
     lines.push({
       type: "success",
-      text: "✔  Sorted into ./archive/other/ (21 files)",
+      text: "✔  Sorted into ./archive/other/ (24 files)",
+    });
+  } else if (mode === "type") {
+    lines.push({
+      type: "success",
+      text: "✔  Sorted into ./archive/documents/ (19 files)",
+    });
+    lines.push({
+      type: "success",
+      text: "✔  Sorted into ./archive/images/    (23 files)",
+    });
+    lines.push({
+      type: "success",
+      text: "✔  Sorted into ./archive/data/      (17 files)",
+    });
+  } else if (mode === "date") {
+    lines.push({
+      type: "success",
+      text: "✔  Sorted into ./archive/2024-03-15/ (21 files)",
+    });
+    lines.push({
+      type: "success",
+      text: "✔  Sorted into ./archive/2024-03-16/ (20 files)",
+    });
+    lines.push({
+      type: "success",
+      text: "✔  Sorted into ./archive/2024-03-17/ (18 files)",
+    });
+  } else if (mode === "extension_and_date") {
+    lines.push({
+      type: "success",
+      text: "✔  Sorted into ./archive/pdf/2024-03-15/ (11 files)",
+    });
+    lines.push({
+      type: "success",
+      text: "✔  Sorted into ./archive/jpg/2024-03-16/ (15 files)",
+    });
+    lines.push({
+      type: "success",
+      text: "✔  Sorted into ./archive/other/2024-03-17/ (12 files)",
     });
   } else {
-    lines.push({ type: "success", text: "✔  Copied 59 files to ./archive/" });
+    lines.push({ type: "error", text: `✖  Unsupported mode: ${mode}` });
   }
 
   if (dryRun) {
@@ -462,14 +386,9 @@ function buildCommand(
     if (def.kind === "toggle") {
       if (val) parts.push(def.flag);
     } else {
-      const isDefault = val === def.default;
-      // for select: only skip if value is default and it's an optional flag
-      const skip = def.flag === "--ext" && val === "all";
-      if (!skip) {
-        const raw = val as string;
-        const needsQuotes = raw.includes("{");
-        parts.push(`${def.flag} ${needsQuotes ? `'${raw}'` : raw}`);
-      }
+      const raw = typeof val === "string" ? val : def.default;
+      const needsQuotes = raw.includes("{");
+      parts.push(`${def.flag} ${needsQuotes ? `'${raw}'` : raw}`);
     }
   }
   return parts.join(" ");
@@ -539,7 +458,7 @@ export function CliDemo() {
         ? generateRenameOutput(flags)
         : generateMergeOutput(flags);
 
-  const activeTab = tabs.find((t) => t.key === active)!;
+  const activeTab = tabs.find((t) => t.key === active) ?? tabs[0];
 
   return (
     <section id="demo" className="relative py-24 px-4 overflow-hidden">
@@ -777,7 +696,7 @@ export function CliDemo() {
               <div key={`output-${animKey}`} className="space-y-1">
                 {output.map((line, i) => (
                   <div
-                    key={i}
+                    key={`${line.type}-${line.text}`}
                     className="flex items-start gap-2"
                     style={{
                       fontFamily: "'JetBrains Mono', monospace",

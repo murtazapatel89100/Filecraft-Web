@@ -1,10 +1,10 @@
-import { Github, Terminal, ExternalLink } from "lucide-react";
+import { ExternalLink, Github, Terminal } from "lucide-react";
 
 const links = [
-  { label: "GitHub", href: "https://github.com", icon: Github },
-  { label: "PyPI", href: "https://pypi.org", icon: ExternalLink },
-  { label: "Documentation", href: "#", icon: ExternalLink },
-  { label: "Portfolio", href: "#", icon: ExternalLink },
+  { label: "GitHub", href: "https://github.com/murtazapatel89100/Filecraft", icon: Github },
+  { label: "PyPI", href: "https://pypi.org/project/filecraft-cli/", icon: ExternalLink },
+  { label: "Documentation", href: "https://github.com/murtazapatel89100/Filecraft#readme", icon: ExternalLink },
+  { label: "Portfolio", href: "https://murtazapatel.dev/", icon: ExternalLink },
 ];
 
 export function Footer() {
@@ -41,7 +41,7 @@ export function Footer() {
                 className="text-xs"
                 style={{ fontFamily: "'Inter', sans-serif", color: "#334155" }}
               >
-                MIT License © 2024
+                {`MIT License © ${new Date().getFullYear()} Murtaza Patel`}
               </p>
             </div>
           </div>

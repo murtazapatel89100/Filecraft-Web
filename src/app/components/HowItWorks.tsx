@@ -1,4 +1,4 @@
-import { FolderOpen, Terminal, CheckCircle2, ArrowRight } from "lucide-react";
+import { ArrowRight, CheckCircle2, FolderOpen, Terminal } from "lucide-react";
 
 const steps = [
   {
@@ -80,7 +80,7 @@ export function HowItWorks() {
         <div className="flex flex-col md:flex-row items-stretch gap-4 md:gap-0">
           {steps.map((step, i) => (
             <div
-              key={i}
+              key={step.label}
               className="flex flex-col md:flex-row items-center flex-1"
             >
               <StepCard {...step} index={i + 1} />
@@ -209,8 +209,8 @@ function StepCard({
       </p>
 
       <div className="mt-4 space-y-1.5">
-        {files.map((f, i) => (
-          <div key={i} className="flex items-center gap-2">
+        {files.map((f) => (
+          <div key={f} className="flex items-center gap-2">
             <div
               className="w-1 h-1 rounded-full"
               style={{ background: color, opacity: 0.6 }}

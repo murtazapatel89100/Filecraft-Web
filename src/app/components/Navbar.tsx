@@ -1,6 +1,6 @@
 "use client";
+import { Github, Menu, Terminal, X } from "lucide-react";
 import { useState } from "react";
-import { Github, Menu, X, Terminal } from "lucide-react";
 
 const links = [
   { href: "#features", label: "Features" },
@@ -23,7 +23,7 @@ export function Navbar() {
     >
       <div className="max-w-6xl mx-auto px-4 h-14 flex items-center justify-between">
         {/* Logo */}
-        <a href="#" className="flex items-center gap-2">
+        <a href="/" className="flex items-center gap-2">
           <div
             className="w-7 h-7 rounded-lg flex items-center justify-center"
             style={{
@@ -61,7 +61,7 @@ export function Navbar() {
 
         <div className="flex items-center gap-3">
           <a
-            href="https://github.com"
+            href="https://github.com/murtazapatel89100/Filecraft"
             target="_blank"
             rel="noreferrer"
             className="hidden md:flex items-center gap-1.5 text-sm transition-colors hover:text-cyan-400"

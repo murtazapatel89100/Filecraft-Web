@@ -1,19 +1,41 @@
-import { FileText, FolderOpen, GitMerge, Eye, RotateCcw } from "lucide-react";
+import {
+  Eye,
+  FolderKanban,
+  FolderOpen,
+  FolderPen,
+  GitMerge,
+  RotateCcw,
+} from "lucide-react";
 
 const features = [
-  {
-    icon: FileText,
-    title: "Safe Rename",
-    description:
-      "Intelligently rename files with pattern matching and conflict detection — never overwrite what matters.",
-    color: "#22d3ee",
-    glow: "rgba(34,211,238,0.15)",
-  },
+  // {
+  //   icon: FileText,
+  //   title: "Safe Rename",
+  //   description:
+  //     "Intelligently rename files with pattern matching and conflict detection — never overwrite what matters.",
+  //   color: "#22d3ee",
+  //   glow: "rgba(34,211,238,0.15)",
+  // },
   {
     icon: FolderOpen,
     title: "Smart Organize",
     description:
-      "Sort by extension, date, MIME type, or custom rules. Your directory structure, your way.",
+      "Sort by extension, date, MIME type. Your directory structure, your way.",
+    color: "#38bdf8",
+    glow: "rgba(56,189,248,0.15)",
+  },
+  {
+    icon: FolderKanban,
+    title: "Smart Sorting",
+    description:
+      "Seperate files into folders based on extension, date, MIME type. Your directory structure, your way.",
+    color: "#38bdf8",
+    glow: "rgba(56,189,248,0.15)",
+  },
+  {
+    icon: FolderPen,
+    title: "Easy Renaming",
+    description: "Rename files with metadata, or sequential numbering.",
     color: "#38bdf8",
     glow: "rgba(56,189,248,0.15)",
   },
@@ -104,8 +126,8 @@ export function Features() {
         </div>
 
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
-          {features.map((feat, i) => (
-            <FeatureCard key={i} {...feat} />
+          {features.map((feat) => (
+            <FeatureCard key={feat.title} {...feat} />
           ))}
           {/* Wide promo card */}
           <div

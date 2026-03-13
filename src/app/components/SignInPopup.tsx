@@ -1,15 +1,15 @@
 "use client";
-import { useState, useEffect } from "react";
 import {
-  X,
-  Bell,
-  Mail,
-  Github,
   ArrowRight,
+  Bell,
   Check,
-  Terminal,
+  Github,
   Loader,
+  Mail,
+  Terminal,
+  X,
 } from "lucide-react";
+import { useEffect, useState } from "react";
 
 type Step = "prompt" | "email" | "success";
 
@@ -55,8 +55,10 @@ export function SignInPopup({ onClose }: SignInPopupProps) {
   return (
     <>
       {/* Backdrop */}
-      <div
-        className="fixed inset-0 z-[100] transition-all duration-300"
+      <button
+        type="button"
+        aria-label="Close sign in popup"
+        className="fixed inset-0 z-100 transition-all duration-300"
         style={{
           background: "rgba(4,8,18,0.75)",
           backdropFilter: "blur(6px)",
@@ -67,12 +69,11 @@ export function SignInPopup({ onClose }: SignInPopupProps) {
 
       {/* Modal */}
       <div
-        className="fixed left-1/2 top-1/2 z-[101] w-full max-w-md -translate-x-1/2 transition-all duration-300"
+        className="fixed left-1/2 top-1/2 z-101 w-full max-w-md -translate-x-1/2 transition-all duration-300"
         style={{
           transform: `translate(-50%, ${mounted ? "-50%" : "-48%"})`,
           opacity: mounted ? 1 : 0,
         }}
-        onClick={(e) => e.stopPropagation()}
       >
         <div
           className="relative rounded-2xl border overflow-hidden mx-4"
@@ -107,6 +108,7 @@ export function SignInPopup({ onClose }: SignInPopupProps) {
 
           {/* Close button */}
           <button
+            type="button"
             onClick={handleClose}
             className="absolute top-4 right-4 p-1.5 rounded-lg transition-colors hover:bg-white/10 z-10"
             style={{ color: "#475569" }}
@@ -251,6 +253,7 @@ function PromptStep({
       {/* CTAs */}
       <div className="space-y-3">
         <button
+          type="button"
           onClick={onEmailStep}
           className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm font-medium transition-all duration-200 hover:-translate-y-0.5"
           style={{
@@ -265,6 +268,7 @@ function PromptStep({
           <ArrowRight size={13} />
         </button>
         <button
+          type="button"
           onClick={onGithubStep}
           className="w-full flex items-center justify-center gap-2 py-3 rounded-xl text-sm border transition-all duration-200 hover:bg-white/5"
           style={{
@@ -301,6 +305,7 @@ function EmailStep({
   return (
     <div>
       <button
+        type="button"
         onClick={onBack}
         className="flex items-center gap-1 text-xs mb-5 transition-colors hover:text-cyan-400"
         style={{ fontFamily: "'Inter', sans-serif", color: "#475569" }}
@@ -350,7 +355,6 @@ function EmailStep({
               value={email}
               onChange={(e) => setEmail(e.target.value)}
               placeholder="you@example.com"
-              autoFocus
               className="flex-1 bg-transparent py-3 text-sm outline-none placeholder:text-slate-600"
               style={{ fontFamily: "'Inter', sans-serif", color: "#e2e8f0" }}
             />
