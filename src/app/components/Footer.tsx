@@ -1,9 +1,21 @@
 import { ExternalLink, Github, Terminal } from "lucide-react";
 
 const links = [
-  { label: "GitHub", href: "https://github.com/murtazapatel89100/Filecraft", icon: Github },
-  { label: "PyPI", href: "https://pypi.org/project/filecraft-cli/", icon: ExternalLink },
-  { label: "Documentation", href: "https://github.com/murtazapatel89100/Filecraft#readme", icon: ExternalLink },
+  {
+    label: "GitHub",
+    href: "https://github.com/murtazapatel89100/Filecraft",
+    icon: Github,
+  },
+  {
+    label: "PyPI",
+    href: "https://pypi.org/project/filecraft-cli/",
+    icon: ExternalLink,
+  },
+  {
+    label: "Documentation",
+    href: "https://github.com/murtazapatel89100/Filecraft#readme",
+    icon: ExternalLink,
+  },
   { label: "Portfolio", href: "https://murtazapatel.dev/", icon: ExternalLink },
 ];
 

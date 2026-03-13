@@ -117,15 +117,26 @@ export function OpenSource() {
           headingLine2="arch-ready."
           body="Install filecraft-cli with pacman in seconds. Published on the Arch User Repository, fully versioned with changelogs and semantic releases. Always stable, always auditable."
           ctas={[
-            { label: "View on AUR", href: "https://aur.archlinux.org/packages/filecraft-cli", icon: <ExternalLink size={14} />, primary: true, color: "#ff9500", shadow: "rgba(255,149,0,0.25)" },
-            { label: "Changelog", href: "https://aur.archlinux.org/packages/filecraft-cli/#changelog", icon: <Tag size={14} />, primary: false },
+            {
+              label: "View on AUR",
+              href: "https://aur.archlinux.org/packages/filecraft-cli",
+              icon: <ExternalLink size={14} />,
+              primary: true,
+              color: "#ff9500",
+              shadow: "rgba(255,149,0,0.25)",
+            },
+            {
+              label: "Changelog",
+              href: "https://aur.archlinux.org/packages/filecraft-cli/#changelog",
+              icon: <Tag size={14} />,
+              primary: false,
+            },
           ]}
           stats={aurStats}
           statAccent="#ff9500"
           cornerGradId="grad-aur"
           cornerStroke="#ff9500"
         />
-
       </div>
     </section>
   );
@@ -279,17 +290,17 @@ function SourceCard({
                 style={
                   cta.primary
                     ? {
-                      fontFamily: "'Inter', sans-serif",
-                      background: `linear-gradient(135deg, ${cta.color ?? "#0ea5e9"}, ${cta.color ? `${cta.color}cc` : "#06b6d4"})`,
-                      color: "#fff",
-                      boxShadow: `0 0 20px ${cta.shadow ?? "rgba(6,182,212,0.25)"}`,
-                    }
+                        fontFamily: "'Inter', sans-serif",
+                        background: `linear-gradient(135deg, ${cta.color ?? "#0ea5e9"}, ${cta.color ? `${cta.color}cc` : "#06b6d4"})`,
+                        color: "#fff",
+                        boxShadow: `0 0 20px ${cta.shadow ?? "rgba(6,182,212,0.25)"}`,
+                      }
                     : {
-                      fontFamily: "'Inter', sans-serif",
-                      borderColor: "rgba(148,163,184,0.2)",
-                      color: "#94a3b8",
-                      border: "1px solid rgba(148,163,184,0.2)",
-                    }
+                        fontFamily: "'Inter', sans-serif",
+                        borderColor: "rgba(148,163,184,0.2)",
+                        color: "#94a3b8",
+                        border: "1px solid rgba(148,163,184,0.2)",
+                      }
                 }
               >
                 {cta.icon}

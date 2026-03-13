@@ -1,5 +1,4 @@
 "use client";
-import { Bell } from "lucide-react";
 import { useEffect, useState } from "react";
 import { CliDemo } from "./components/CliDemo";
 import { Features } from "./components/Features";
@@ -78,6 +77,6 @@ export default function App() {
       </button> */}
 
       {/* {showPopup && <SignInPopup onClose={handleClose} />} */}
-    </div >
+    </div>
   );
 }
