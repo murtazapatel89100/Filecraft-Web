@@ -5,6 +5,7 @@ import {
   FolderPen,
   GitMerge,
   RotateCcw,
+  Terminal,
 } from "lucide-react";
 
 const features = [
@@ -62,6 +63,14 @@ const features = [
       "Made a mistake? Every action is logged. Roll back any operation in seconds.",
     color: "#fb923c",
     glow: "rgba(251,146,60,0.15)",
+  },
+  {
+    icon: Terminal,
+    title: "Rich Terminal UI",
+    description:
+      "Beautiful spinners, detailed progress bars, and color-coded feedback keep you informed without cluttering your screen.",
+    color: "#a855f7",
+    glow: "rgba(168,85,247,0.15)",
   },
 ];
 

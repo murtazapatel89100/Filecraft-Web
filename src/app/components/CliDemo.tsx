@@ -132,9 +132,8 @@ function generateSeparateOutput(
     },
     {
       type: "info",
-      text: `→  Scanning ./downloads/${recursive ? " + subdirectories" : ""}`,
+      text: `⠋  Scanning ./downloads/${recursive ? " + subdirectories" : ""}... found 24 files`,
     },
-    { type: "info", text: "→  Found 24 files to organize" },
   ];
 
   if (mode === "ext") {
@@ -209,6 +208,14 @@ function generateSeparateOutput(
     text: "⚠  2 files skipped (unrecognized format)",
   });
 
+  if (!dryRun) {
+    lines.push({ type: "info", text: "" });
+    lines.push({
+      type: "info",
+      text: "Working... [━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━] 100% 22/22 items • 0:00:00",
+    });
+  }
+
   if (dryRun) {
     lines.push({ type: "warn", text: "⚠  DRY RUN — no files were moved" });
     lines.push({ type: "info", text: "→  Remove --dry-run to apply changes" });
@@ -230,7 +237,7 @@ function generateRenameOutput(flags: Record<string, string | boolean>): Line[] {
       type: "comment",
       text: `# Renaming strategy: ${renameWith ? "pattern + sequential index" : "safe default"}`,
     },
-    { type: "info", text: "→  Scanning ./photos/  —  18 files found" },
+    { type: "info", text: "⠋  Scanning ./photos/  —  18 files found" },
   ];
 
   if (renameWith) {
@@ -263,6 +270,14 @@ function generateRenameOutput(flags: Record<string, string | boolean>): Line[] {
 
   lines.push({ type: "info", text: "   ... 15 more files" });
 
+  if (!dryRun) {
+    lines.push({ type: "info", text: "" });
+    lines.push({
+      type: "info",
+      text: "Renaming... [━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━] 100% 18/18 files • 0:00:00",
+    });
+  }
+
   if (dryRun) {
     lines.push({ type: "warn", text: "⚠  DRY RUN — no files were renamed" });
     lines.push({ type: "info", text: "→  Remove --dry-run to apply" });
@@ -288,11 +303,11 @@ function generateMergeOutput(flags: Record<string, string | boolean>): Line[] {
     },
     {
       type: "info",
-      text: `→  Source 1: ./downloads/${recursive ? " + subdirectories" : ""}  —  42 files`,
+      text: `⠋  Source 1: ./downloads/${recursive ? " + subdirectories" : ""}  —  42 files`,
     },
     {
       type: "info",
-      text: `→  Source 2: ./desktop/${recursive ? " + subdirectories" : ""}    —  17 files`,
+      text: `⠋  Source 2: ./desktop/${recursive ? " + subdirectories" : ""}    —  17 files`,
     },
     { type: "warn", text: "⚠  3 filename conflicts detected" },
   ];
@@ -356,6 +371,14 @@ function generateMergeOutput(flags: Record<string, string | boolean>): Line[] {
     });
   } else {
     lines.push({ type: "error", text: `✖  Unsupported mode: ${mode}` });
+  }
+
+  if (!dryRun) {
+    lines.push({ type: "info", text: "" });
+    lines.push({
+      type: "info",
+      text: "Merging... [━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━] 100% 59/59 items • 0:00:00",
+    });
   }
 
   if (dryRun) {
